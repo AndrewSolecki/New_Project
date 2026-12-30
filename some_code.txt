@@ -1,0 +1,17 @@
+import numpy as np
+from scipy.interpolate import make_smoothing_spline
+
+# Generate some noisy data:
+x = np.arange(0, 2*np.pi+np.pi/4, 2*np.pi/16)
+rng = np.random.default_rng()
+y =  np.sin(x) + 0.4*rng.standard_normal(size=len(x))
+
+# Construct and plot smoothing splines for a series of values of the penalty parameter:
+import matplotlib.pyplot as plt
+xnew = np.arange(0, 9/4, 1/50) * np.pi
+for lam in [0, 0.02, 10, None]:
+    spl = make_smoothing_spline(x, y, lam=lam)
+    plt.plot(xnew, spl(xnew), '-.', label=fr'$\lambda=${lam}')
+plt.plot(x, y, 'o')
+plt.legend()
+plt.show()
